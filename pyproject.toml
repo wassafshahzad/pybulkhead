@@ -1,0 +1,22 @@
+[project]
+name = "pybulkhead"
+version = "0.1.0"
+description = "A small, self-audited retry + circuit-breaker resilience layer for LLM calls (Bedrock)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "boto3>=1.34",
+    "tenacity>=8.2",
+    "pybreaker>=1.0,<2.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=7.4",
+]
+examples = [
+    "langgraph>=0.2",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["pybulkhead/tests"]
