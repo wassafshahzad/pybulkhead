@@ -25,6 +25,7 @@ class Deployment:
     model: str | None = None
     retry_config: RetryConfig = field(default_factory=RetryConfig)
     metadata: dict[str, Any] = field(default_factory=dict)
+    breaker_storage: pybreaker.CircuitBreakerStorage | None = None
     breaker: pybreaker.CircuitBreaker = field(init=False, repr=False)
 
     def __post_init__(self) -> None:
@@ -32,6 +33,7 @@ class Deployment:
             fail_max=self.retry_config.breaker_fail_max,
             reset_timeout=self.retry_config.breaker_reset_timeout,
             name=self.name,
+            state_storage=self.breaker_storage,
         )
 
 
